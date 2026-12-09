@@ -1,0 +1,12 @@
+node_modules
+dist
+.vite-react-ssg-temp
+.git
+.env
+.env.local
+.env.*.local
+qa/__pycache__
+qa/*.png
+screenshots
+*.log
+.DS_Store
