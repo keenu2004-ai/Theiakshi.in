@@ -1,12 +1,20 @@
+export const SITE_URL = (
+  (typeof import.meta !== 'undefined' && import.meta.env
+    ? (import.meta.env.VITE_SITE_URL as string | undefined)
+    : undefined) ||
+  (typeof process !== 'undefined' ? process.env.VITE_SITE_URL : undefined) ||
+  'https://theiakshi.in'
+).replace(/\/$/, '')
+
 export const CONFIGURATOR_URL =
   (typeof import.meta !== 'undefined' && import.meta.env
     ? (import.meta.env.VITE_CONFIGURATOR_URL as string | undefined)
     : undefined) ||
   (typeof process !== 'undefined' ? process.env.VITE_CONFIGURATOR_URL : undefined) ||
-  'http://localhost:5173/'
+  'https://theiakshi.in/configurator'
 
 export function getConfiguratorUrl(params?: { model?: string; department?: string }) {
-  const base = CONFIGURATOR_URL.trim() || 'http://localhost:5173/'
+  const base = CONFIGURATOR_URL.trim() || 'https://theiakshi.in/configurator'
   const sp = new URLSearchParams()
   if (params?.model) sp.set('model', params.model)
   if (params?.department) sp.set('department', params.department)

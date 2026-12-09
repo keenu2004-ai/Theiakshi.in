@@ -7,8 +7,11 @@ RUN npm ci
 
 COPY . .
 
-ARG VITE_CONFIGURATOR_URL=https://configurator.theiakshi.in
-RUN export VITE_CONFIGURATOR_URL="${VITE_CONFIGURATOR_URL:-http://localhost:5173/}" && npm run build
+ARG VITE_SITE_URL=https://theiakshi.in
+ARG VITE_CONFIGURATOR_URL=https://theiakshi.in/configurator
+RUN export VITE_SITE_URL="${VITE_SITE_URL:-https://theiakshi.in}" \
+  && export VITE_CONFIGURATOR_URL="${VITE_CONFIGURATOR_URL:-https://theiakshi.in/configurator}" \
+  && npm run build
 
 # Stage 2: Serve static build with Nginx
 FROM nginx:alpine

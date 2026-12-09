@@ -4,7 +4,7 @@ import { join, relative } from 'node:path'
 import { products } from '../src/data/products'
 import { productPath } from '../src/lib/catalogue'
 
-const SITE = (process.env.VITE_SITE_URL ?? 'https://theiakshi.com').replace(/\/$/, '')
+const SITE = (process.env.VITE_SITE_URL ?? 'https://theiakshi.in').replace(/\/$/, '')
 const walk = (d: string): string[] => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'assets' ? [] : walk(p)) : [p] })
 const pages = walk('dist').filter(f => f.endsWith('.html') && !f.endsWith('404.html'))
   .map(f => '/' + relative('dist', f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\.html$/, '')).sort()

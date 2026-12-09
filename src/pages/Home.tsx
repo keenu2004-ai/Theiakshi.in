@@ -3,9 +3,9 @@ import Hero from '../sections/Hero'
 import Portfolio from '../sections/Portfolio'
 import Company from '../sections/Company'
 import { Head } from 'vite-react-ssg'
-import { company } from '../data/site'
+import { company, SITE_URL } from '../data/site'
 
-const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: company.name, url: 'https://theiakshi.com',
+const ld = { '@context': 'https://schema.org', '@type': 'Organization', name: company.name, url: SITE_URL,
   telephone: company.phone, address: { '@type': 'PostalAddress', streetAddress: company.address, addressLocality: 'New Delhi', addressCountry: 'IN' } }
 
 export default function Home() {
