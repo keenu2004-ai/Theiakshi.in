@@ -4,7 +4,7 @@ services:
       context: .
       args:
         VITE_SITE_URL: ${VITE_SITE_URL:-https://theiakshi.in}
-        VITE_CONFIGURATOR_URL: ${VITE_CONFIGURATOR_URL:-https://theiakshi.in/configurator}
+        VITE_CONFIGURATOR_URL: ${VITE_CONFIGURATOR_URL:-https://configurator.theiakshi.in}
     container_name: theiakshi-web
     restart: unless-stopped
     ports:

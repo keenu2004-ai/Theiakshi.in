@@ -8,9 +8,9 @@ RUN npm ci
 COPY . .
 
 ARG VITE_SITE_URL=https://theiakshi.in
-ARG VITE_CONFIGURATOR_URL=https://theiakshi.in/configurator
+ARG VITE_CONFIGURATOR_URL=https://configurator.theiakshi.in
 RUN export VITE_SITE_URL="${VITE_SITE_URL:-https://theiakshi.in}" \
-  && export VITE_CONFIGURATOR_URL="${VITE_CONFIGURATOR_URL:-https://theiakshi.in/configurator}" \
+  && export VITE_CONFIGURATOR_URL="${VITE_CONFIGURATOR_URL:-https://configurator.theiakshi.in}" \
   && npm run build
 
 # Stage 2: Serve static build with Nginx

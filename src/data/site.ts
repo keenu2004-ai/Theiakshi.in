@@ -11,10 +11,10 @@ export const CONFIGURATOR_URL =
     ? (import.meta.env.VITE_CONFIGURATOR_URL as string | undefined)
     : undefined) ||
   (typeof process !== 'undefined' ? process.env.VITE_CONFIGURATOR_URL : undefined) ||
-  'https://theiakshi.in/configurator'
+  'https://configurator.theiakshi.in'
 
 export function getConfiguratorUrl(params?: { model?: string; department?: string }) {
-  const base = CONFIGURATOR_URL.trim() || 'https://theiakshi.in/configurator'
+  const base = CONFIGURATOR_URL.trim() || 'https://configurator.theiakshi.in'
   const sp = new URLSearchParams()
   if (params?.model) sp.set('model', params.model)
   if (params?.department) sp.set('department', params.department)

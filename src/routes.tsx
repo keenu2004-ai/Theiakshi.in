@@ -23,6 +23,7 @@ const routes: RouteRecord[] = [{ path: '/', element: <RootLayout />, children: [
   route('services', () => import('./pages/Services')),
   route('about', () => import('./pages/About')),
   route('contact', () => import('./pages/Contact')),
+  route('configurator', () => import('./pages/ConfiguratorRedirect')),
   { path: '404', element: <NotFound /> },
   { path: '*', element: <NotFound /> }] }]
 export default routes

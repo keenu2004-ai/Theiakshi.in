@@ -6,7 +6,7 @@ import { productPath } from '../src/lib/catalogue'
 
 const SITE = (process.env.VITE_SITE_URL ?? 'https://theiakshi.in').replace(/\/$/, '')
 const walk = (d: string): string[] => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'assets' ? [] : walk(p)) : [p] })
-const pages = walk('dist').filter(f => f.endsWith('.html') && !f.endsWith('404.html'))
+const pages = walk('dist').filter(f => f.endsWith('.html') && !f.endsWith('404.html') && !f.endsWith('configurator.html'))
   .map(f => '/' + relative('dist', f).replace(/\\/g, '/').replace(/index\.html$/, '').replace(/\.html$/, '')).sort()
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`)
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
