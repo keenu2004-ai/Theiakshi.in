@@ -26,9 +26,9 @@ export function getConfiguratorUrl(params?: { model?: string; department?: strin
 export const company = {
   name: 'THEIAKSHI INDIA Pvt. Ltd.', phone: '09990333838', tel: 'tel:09990333838', phone2: '09873342423', tel2: 'tel:09873342423',
   whatsapp: 'https://wa.me/919990333838',
-  address: '2nd Floor, WZ-911, Naraina Village, Opposite Pillar No. 9A, Ring Road, New Delhi-110028',
-  correspondence: '2nd Floor, WZ-146, Naraina Village, New Delhi-110028',
-  hours: 'Mon–Sat: 9:30 am to 7:00 pm', map: 'https://maps.app.goo.gl/YYxA9953ndapwtkRA',
+  address: '1st Floor, WZ-911, Naraina Village, Opposite Pillar No. 9A, Ring Road, New Delhi-110028',
+  correspondence: '1st Floor, WZ-146, Naraina Village, New Delhi-110028',
+  hours: 'Mon–Sat: 9:00 AM – 6:00 PM', map: 'https://maps.app.goo.gl/YYxA9953ndapwtkRA',
   offices: ['Chennai', 'Pune', 'Delhi'],
 }
 export const nav = [
@@ -38,7 +38,8 @@ export const nav = [
 export const productMenu = [
   { title: 'Industrial', to: '/products/industrial', items: [
     { label: 'Videoscopes and borescopes', to: '/products/industrial/videoscopes' }, { label: 'Pipe inspection systems', to: '/products/industrial/pipe-inspection' },
-    { label: 'Industrial microscopes', to: '/products/industrial/microscopes' }, { label: 'Portable hardness testers', to: '/products/industrial/hardness-testers' }] },
+    { label: 'Industrial microscopes', to: '/products/industrial/microscopes' }, { label: 'Portable hardness testers', to: '/products/industrial/hardness-testers' },
+    { label: '3D scanners & vision systems', to: '/products/industrial/metrology' }] },
   { title: 'Life Science', to: '/products/life-science', items: [
     { label: 'Microscopes', to: '/products/life-science/microscopes' }, { label: 'Plant growth chambers', to: '/products/life-science/plant-growth-chambers' },
     { label: 'Laboratory equipment', to: '/products/life-science/laboratory-equipment' }] },
@@ -57,6 +58,7 @@ export const applications = [
 export const brands = [
   { name: 'Leica Microsystems', origin: 'Germany', focus: 'Microscopes for life sciences, materials science, industrial inspection and research.', logo: '/images/brands/leica-microsystems.webp' },
   { name: 'Yateks', origin: 'PRC', focus: 'Industrial videoscopes for non-destructive testing, maintenance and remote visual inspection.', logo: '/images/brands/yateks.webp' },
+  { name: 'Jinuosh', origin: 'PRC', focus: 'Handheld blue-laser 3D scanners and automated vision measuring systems for industrial dimensional metrology.', logo: '/images/brands/jinuosh.png' },
   { name: 'Magnafield', origin: 'India', focus: 'Portable hardness testers for non-destructive testing of metals.', logo: '/images/brands/magnafield.webp' },
   { name: 'Nippon Medical & Chemical Instruments', origin: 'Japan', focus: 'Precision growth chambers and plant microtomes for agricultural, botanical and life science research.', logo: '/images/brands/nk-system.webp' },
   { name: 'ASONE', origin: 'Japan', focus: 'Laboratory equipment and scientific instruments for research, education and industry.', logo: '/images/brands/asone.webp' },

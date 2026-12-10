@@ -1,5 +1,5 @@
 import type { Application, Category, Product, SpecTable } from '../types'
-const YA = 'yateks', LE = 'leica-microsystems', MA = 'magnafield', NK = 'nippon-medical-chemical-instruments', AS = 'asone'
+const YA = 'yateks', JI = 'jinuosh', LE = 'leica-microsystems', MA = 'magnafield', NK = 'nippon-medical-chemical-instruments', AS = 'asone'
 const I = '/images/products/'
 export const divisions = [{ slug: 'industrial', name: 'Industrial' }, { slug: 'life-science', name: 'Life Science' }] as const
 
@@ -14,6 +14,9 @@ export const categories: Category[] = [
   { slug: 'hardness-testers', division: 'industrial', name: 'Portable Hardness Testers', image: I + 'portable-hardness-tester.webp',
     summary: 'Fast, accurate hardness measurement across a wide range of metallic materials, on site.',
     highlights: ['Large TFT colour display', 'ASTM A956 Leeb and ASTM A1038 UCI methods', 'Interchangeable impact devices and diamond probes', 'Rechargeable battery, 230 g lightweight handheld design'] },
+  { slug: 'metrology', division: 'industrial', name: '3D Scanners & Vision Systems', image: I + 'jinuosh-vertex-3d.png',
+    summary: 'Handheld blue-laser 3D scanners and automated vision measuring machines for high-precision industrial dimensional metrology.',
+    highlights: ['Up to 0.020 mm 3D scanning accuracy (0.025 mm tracking mode)', 'Optical tracking up to 7,100,000 measurements/s without markers', 'Manual, Semi-Auto & Full 3-Axis CNC Vision Measuring Systems', '0.1–0.5 µm linear scale resolution with granite base & column'] },
   { slug: 'microscopes', division: 'life-science', name: 'Life Science Microscopes', image: I + 'upright-microscope.webp',
     summary: 'Leica light microscopes for scientific research, clinical diagnostics, industrial inspection and education.',
     highlights: ['Premium Leica optical technology', 'High resolution with exceptional contrast and colour fidelity', 'Modular configurations', 'Digital imaging and camera integration', 'Software for capture, analysis and documentation'] },
@@ -30,6 +33,7 @@ export const applications: Application[] = [
   { slug: 'pipeline-inspection', name: 'Pipeline and sewer inspection', division: 'industrial', summary: 'Inspection of pipelines, sewer networks, drainage and process lines for cracks, corrosion, blockages and leaks.' },
   { slug: 'metal-testing', name: 'Non-destructive testing of metals', division: 'industrial', summary: 'On-site hardness measurement of metallic materials for quality control, inspection and maintenance.' },
   { slug: 'material-analysis', name: 'Material analysis and quality inspection', division: 'industrial', summary: 'Microscopic inspection of components, surfaces and materials in manufacturing and quality control.' },
+  { slug: 'dimensional-metrology', name: '3D scanning and vision metrology', division: 'industrial', summary: 'Non-contact blue-laser 3D scanning, GD&T measurement and micron-level optical coordinate inspection.' },
 ]
 
 const lt = (rows: string[][], columns?: string[], title?: string): SpecTable => ({ rows, columns, title })
@@ -294,43 +298,81 @@ export const products: Product[] = [
       sourceUrl: 'https://yateks.com/product/yateks-m-adv-series-industrial-videoscope/',
     }),
 
-  mk('3d-measurement-borescope', '3D Measurement Borescope', 'industrial', 'videoscopes', YA, I + '3d-measurement-borescope.webp',
-    'Stereoscopic 3D optical measurement borescope (Realta 3D & P Series) for 3–4 s on-device defect metrology.', ['internal-inspection'], '/3d-measurement-borescope/', {
-      group: '3D measurement',
-      description: 'The Yateks 3D Measurement Borescope family (Realta 3D and P Series 3D) brings quantitative stereoscopic metrology directly into the inspection workflow—measuring cracks, corrosion pits, dents and gaps without equipment tear-down.\n\nGenerating a calibrated 3D point cloud in 3–4 seconds, the Realta 3D adds a 7-inch 1920 × 1080 IPS touchscreen, 128 GB + 64 GB USB expansion, motorized 360° articulation, Wi-Fi and Mini HDMI output.',
+  mk('3d-measurement-borescope', 'Yateks Realta 3D Measurement Borescope', 'industrial', 'videoscopes', YA, I + 'realta-3d-borescope.png',
+    'Yateks Realta 3D Measurement Borescope with 3–4 s on-device 3D point-cloud modeling, AI defect detection and ≤ 0.05 mm accuracy.', ['internal-inspection'], '/3d-measurement-borescope/', {
+      group: 'Realta 3D measurement',
+      description: 'The Yateks Realta 3D Measurement Borescope brings quantitative 3D optical metrology and AI-assisted defect analysis directly into remote visual inspection—measuring cracks, corrosion pits, dents, missing edge material and rotor clearances without equipment tear-down.\n\nEquipped with a 7-inch IPS eye-care HD touchscreen (1920 × 1080), dual high-sensitivity industrial cameras, 360° electric joystick articulation and modular interchangeable probes, it generates a calibrated 3D point cloud in 3–4 seconds on device with automated PDF inspection reporting.',
       features: [
-        'On-device 3D point-cloud modeling in 3–4 seconds with ≤ 0.05 mm accuracy',
-        'Point-to-point, point-to-line, point-to-surface, depth and triangle area measurement tools',
-        'Realta 3D: 7" 1920×1080 IPS touch LCD, 128 GB + 64 GB USB (up to 256 GB), Wi-Fi & Mini HDMI',
-        'P Series 3D: 8" 1024×768 IPS touch LCD with 1.1 mm to 8.4 mm FV / SV / Fiber+LED probes',
-        'Separable host and probe design allowing one host to drive multiple probes',
+        'On-device 3D point-cloud modeling in 3–4 seconds with ≤ 0.05 mm accuracy (≤ 5% measuring error) and 80% imaging coverage',
+        '10+ 3D measurement tools: Point-to-Point, Point-to-Line, Point-to-Plane, Polyline, Area, Line & Dihedral Angle, Depth & Region Profiles, Missing Area Compensation and Radius Gauge',
+        'On-device AI defect detection, automatic quantitative analysis, aircraft engine blade analysis, custom defect types & one-click AI model update',
+        'Dual FHD industrial cameras (160,000 px to 2 MP); Forward FOV 120° ± 10°, Side FOV 110° ± 10°; 1–100× zoom & dynamic negative film',
+        '0.85–8.4 mm modular 4-layer tungsten-braided probes (1–10 m; 4 mm & 6 mm 3D probes 1–5 m); hot-swappable ≥ 4 h battery; Host IP54 / Probe IP67',
       ],
       applications: [
-        'Aviation turbine blade FOD nick, dent and crack depth measurement',
-        'Power-generation rotor and compressor clearance metrology',
-        'Petrochemical corrosion pitting and weld undercut quantification',
-        'Defense and heavy-engineering acceptance inspection',
+        'Aircraft engine blade inspection, missing-material edge compensation and FOD depth measurement',
+        'Power-generation turbine rotor, stator and compressor clearance metrology',
+        'Petrochemical pressure-vessel corrosion pitting and weld undercut quantification',
+        'Defense, aerospace MRO and heavy-engineering acceptance inspection with PDF report export',
       ],
       specs: [
         lt([
-          ['Product dimensions & weight', '364 × 198.5 × 132.5 mm | < 2 kg (2 m configuration)'],
-          ['Display screen', '7" IPS HD touch LCD, 1920 × 1080 (16:9)'],
-          ['Joystick & steering control', 'Motorized joystick for 360° rotation with auto-set & direction fine-tuning'],
-          ['Memory', 'Built-in 128 GB + 64 GB USB flash drive (expandable up to 256 GB)'],
-          ['Data & video I/O', '2 × USB 2.0 Type-A, Type-C, headset port, Mini HDMI & Wi-Fi interface'],
-          ['Battery & runtime', 'Removable, independently rechargeable battery pack (≥ 4 hours)'],
-          ['Operating mode', 'Separable host and probe; multi-probe compatibility with grid measurement & dynamic negative'],
-        ], undefined, 'Realta 3D system specifications'),
+          ['Point-cloud modeling speed', '3–4 seconds on-device 3D modeling'],
+          ['Measurement accuracy & coverage', '≤ 0.05 mm accuracy (≤ 5% measuring error); 80% imaging area coverage; real-time central area ranging'],
+          ['3D measurement toolset (10+)', 'Point-to-Point, Point-to-Line, Point-to-Plane, Polyline / Line Segments, Area, Line Angle, Dihedral Angle, Depth Profile, Area Depth / Region Profile, Missing Area Compensation, Radius Gauge'],
+          ['AI & defect analytics', 'On-device AI defect detection, automatic 3D quantitative analysis, aircraft blade analysis, customizable defect types, one-click AI model update'],
+          ['Reporting & annotations', 'Automated PDF inspection report generator; JPG/PNG & AVI/MP4 with timestamp & text annotation'],
+        ], undefined, '3D measurement & AI capabilities'),
         lt([
-          ['Dimensions / weight', '246 × 321 × 123 mm / 2.3 kg'],
-          ['Display screen', '8" IPS industrial HD touch LCD (1024 × 768, 4:3)'],
-          ['3D measurement tools', 'Point-to-point, point-to-line, point-to-surface, triangle area'],
-          ['Probe diameters', '1.1 mm, 1.7 mm, 2.2 mm, 2.8 mm, 3.9 mm, 6.0 mm, 8.4 mm (front, side, fiber+LED)'],
-          ['Storage & battery', '32 GB SD card (up to 128 GB); 4 × 18650 replaceable Li-ion batteries'],
-        ], undefined, 'P Series 3D system specifications'),
+          ['Camera & optical performance', 'Dual FHD high-sensitivity industrial cameras (160,000 px to 2 MP); Forward FOV 120° ± 10°, Side FOV 110° ± 10°'],
+          ['Image processing & zoom', '1–100× digital zoom; dynamic negative film; near/medium/far/custom color modes'],
+          ['Compatible probe range', '0.85 mm, 1.1 mm, 1.7 mm, 2.2 mm, 2.8 mm, 4.0 mm, 6.0 mm, 8.4 mm diameters; 1–10 m lengths'],
+          ['3D probe configurations', '4.0 mm & 6.0 mm 3D probes (1–5 m); Front/Side view; White/Fiber/LED; 180° articulation; 720×720 / 1280×720 / 1920×1080'],
+          ['Tube construction & control', '4-layer tungsten alloy wire braided tube; 360° electric arbitrary direction joystick articulation; modular detachable probes'],
+        ], undefined, 'Camera, optics & probes'),
+        lt([
+          ['Display screen', '7" IPS eye-care industrial HD touch LCD, 1920 × 1080 (16:9)'],
+          ['Storage & expansion', '128 GB built-in + 64 GB USB flash drive (expandable up to 256 GB)'],
+          ['Connectivity & I/O', '2× USB 2.0 Host A, USB Type-C, Mini HDMI, Wi-Fi, Bluetooth'],
+          ['Battery, size & weight', 'Removable hot-swappable battery (≥ 4 hours); 364 × 198.5 × 132.5 mm; < 2 kg (2 m)'],
+          ['Ingress & operating temp', 'Host IP54 / Probe IP67; monitor -10°C to 50°C, probe -20°C to 70°C'],
+        ], undefined, 'System, power & environmental'),
       ],
       datasheet: 'https://theiakshi.com/wp-content/uploads/2026/07/Realta-3D-series-Brochure.pdf',
       sourceUrl: 'https://yateks.com/product/yateks-realta-3d-measurement-borescope/',
+    }),
+
+  mk('realta-industrial-borescope', 'Yateks Realta Industrial Borescope', 'industrial', 'videoscopes', YA, I + 'realta-industrial-borescope.png',
+    'Modular 7" Full HD industrial videoscope supporting 0.85–8.4 mm probes up to 20 m with White, UV and Dual illumination.', ['internal-inspection'], '/realta-industrial-borescope/', {
+      group: 'Realta HD',
+      description: 'The Yateks Realta Industrial Borescope pairs a 7-inch Full HD IPS touchscreen platform with an interchangeable modular probe architecture spanning ultra-slim 0.85 mm tubes up to 8.4 mm long-reach assemblies (1–20 m).\n\nSupporting up to 2 MP HD cameras in Forward (FN, FM, FF), Side (SN) and Dual (DM) viewing configurations alongside White, UV and Dual (W+UV) illumination, it delivers clear defect detection with 1–100× digital zoom, dynamic negative film, wireless connectivity and hot-swappable battery endurance.',
+      features: [
+        '7" IPS industrial HD touch LCD (1920 × 1080 / 1920 × 1200) supporting up to 2 MP HD probes (160,000 px – 2 MP)',
+        '1–100× digital zoom, dynamic negative film and live text/timestamp inspection annotation',
+        'Interchangeable 0.85 mm to 8.4 mm probes across 1–20 m lengths with 4-layer tungsten braided tubes',
+        'Forward (FN, FM, FF), Side (SN) and Dual (DM) cameras with White, UV and Dual (W+UV) lighting',
+        '128 GB internal + up to 256 GB USB storage, Wi-Fi, Bluetooth, Mini HDMI, USB Type-C, ≥ 4 h battery & Host IP54 / Probe IP67',
+      ],
+      applications: [
+        'Turbine, compressor and aerospace structural visual inspection',
+        'UV-assisted penetrant crack detection and dual-light surface verification',
+        'Heat exchanger tube, boiler header and long pipeline internal diagnostics up to 20 m',
+        'Automotive powertrain, casting and maintenance QA inspections',
+      ],
+      specs: [
+        lt([
+          ['Display & resolution', '7" IPS industrial HD touch LCD (1920 × 1080 / 1920 × 1200)'],
+          ['Supported camera sensors', '160,000 px to 2 MP HD interchangeable probe modules'],
+          ['Image controls', '1–100× digital zoom, dynamic negative film, on-screen text annotation'],
+          ['Probe diameters', '0.85 mm, 1.1 mm, 1.7 mm, 2.2 mm, 2.8 mm, 3.9/4.0 mm, 6.0 mm, 8.4 mm'],
+          ['Working lengths & tube', '1–20 m lengths; 4-layer tungsten braided wear-resistant insertion tube'],
+          ['Camera & illumination options', 'Forward (FN, FM, FF), Side (SN), Dual (DM); White LED, UV & Dual (W+UV) illumination'],
+          ['Articulation control', '360° electric joystick articulation with separable probe & host'],
+          ['Storage & connectivity', '128 GB internal + up to 256 GB USB; Wi-Fi, Bluetooth, USB Type-C, 2× USB-A, Mini HDMI'],
+          ['Power, weight & IP rating', 'Hot-swappable battery (≥ 4 hours); < 2 kg; Host IP54 / Probe IP67'],
+        ], undefined, 'System & probe specifications'),
+      ],
+      sourceUrl: 'https://yateks.com/borescopes/',
     }),
 
   // ——— Industrial · Pipe inspection ———
@@ -563,6 +605,83 @@ export const products: Product[] = [
         ], undefined, 'Instrument specifications'),
       ],
       datasheet: 'https://theiakshi.com/wp-content/uploads/2026/08/combined-hardness-tester.pdf',
+    }),
+
+  // ——— Industrial · 3D Scanners & Vision Systems ———
+  mk('jinuosh-vertex-3d-scanners', 'Jinuosh Vertex 3D & Vertex Tracker 3D Laser Scanners', 'industrial', 'metrology', JI, I + 'jinuosh-vertex-3d.png',
+    'Carbon-fiber handheld blue-laser 3D scanners & optical tracking system (Vertex3D, Vertex3D Pro, Vertex Tracker) up to 0.020 mm accuracy.', ['dimensional-metrology', 'material-analysis'], '/jinuosh-vertex-3d-scanners/', {
+      group: 'Vertex3D / Pro / Tracker',
+      description: 'The Jinuosh Vertex series (Vertex3D, Vertex3D Pro and the marker-free optical Vertex Tracker) delivers metrology-grade blue-laser 3D scanning for reverse engineering, GD&T dimensional inspection and large-part aerospace/automotive verification.\n\nHoused in an aerospace-grade carbon-fiber chassis with built-in facial recognition security and multi-user preset recall, Vertex3D Pro captures at up to 5,400,000 measurements/s across 58 laser lines while Vertex Tracker achieves 7,100,000 measurements/s without adhesive targets using optional wireless operation and dual hot-swappable batteries.',
+      features: [
+        'Class II eye-safe blue laser lines: Vertex3D (34 lines: 26 crossed + 7 fine + 1 deep-hole); Vertex3D Pro (58 lines); Vertex Tracker (108 integrated lines across tracker + handheld)',
+        'Highest precision 0.020 mm (0.025 mm tracking mode) and 0.01 mm max resolution at up to 7,100,000 measurements/s',
+        'Marker-free optical tracking with Vertex Tracker across a 1100 × 800 mm scanning field and up to 2300 mm depth of field',
+        'Aerospace-grade carbon fiber body, built-in facial recognition security, multi-user preset recall & optional wireless module with dual hot-swappable batteries',
+        'Exports directly to .STL, .PLY, .ACE and .TXT for UG, SolidWorks, 3ds Max and GD&T inspection suites',
+      ],
+      applications: [
+        'Reverse engineering and CAD surfacing across machined parts, castings and assemblies',
+        'Full-field 3D GD&T dimensional inspection and non-destructive deviation mapping',
+        'Mold & die validation, automotive body-in-white and rail transportation metrology',
+        'Aerospace, energy turbine and large industrial machinery manufacturing + cultural relic digitization',
+      ],
+      specs: [
+        lt([
+          ['Laser configuration', '34 blue lines (26 crossed + 7 parallel fine + 1 deep-hole)', '58 blue lines (50 crossed + 7 parallel fine + 1 deep-hole)', '108 integrated lines across optical tracker + 58 handheld lines'],
+          ['Laser safety class', 'Class II eye-safe blue laser', 'Class II eye-safe blue laser', 'Class II eye-safe blue laser'],
+          ['Highest accuracy', '0.020 mm', '0.020 mm', '0.020 mm (0.025 mm tracking mode)'],
+          ['Maximum resolution', '0.01 mm', '0.01 mm', '0.01 mm'],
+          ['Volume accuracy', '0.015 mm + 0.035 mm/m (0.015 + 0.025 mm/m photogrammetry)', '0.015 mm + 0.035 mm/m (0.015 + 0.025 mm/m photogrammetry)', '0.060 mm (3.2 m) / 0.083 mm (4.5 m); 0.044 + 0.012 mm/m photogrammetry'],
+          ['Maximum scanning speed', '5,400,000 measurements/s', '5,400,000 measurements/s', '7,100,000 measurements/s'],
+          ['Max scanning field', '650 × 550 mm', '650 × 550 mm', '1100 × 800 mm'],
+          ['Depth of field (DOF)', '550 mm', '550 mm', '400 mm (scanner) / 2300 mm (tracking mode)'],
+          ['Sample size range', '> 10 mm (10 mm – 8000 mm)', '> 10 mm (10 mm – 8000 mm)', '> 10 mm (10 mm – 8000 mm)'],
+          ['Reference distance', '300 mm (200 mm fine mode)', '300 mm (200 mm fine mode)', '300 mm (200 mm fine mode)'],
+        ], ['Vertex3D', 'Vertex3D Pro', 'Vertex Tracker'], 'Scanner model comparison'),
+        lt([
+          ['Body construction', 'Aerospace-grade carbon fiber body'],
+          ['Security & user presets', 'Built-in facial recognition security with multi-user preset recall'],
+          ['Interface & wireless', 'USB 3.0; optional wireless module + dual hot-swappable batteries (Vertex Tracker)'],
+          ['Supported output formats', '.STL, .PLY, .ACE, .TXT (compatible with UG, SolidWorks, 3ds Max)'],
+        ], undefined, 'Hardware, security & file output'),
+      ],
+      sourceUrl: 'https://www.jinuosh.com/en/3DScanners',
+    }),
+
+  mk('jinuosh-vision-measuring-machines', 'Jinuosh Vision Measuring Machines — E, M, C & G Series', 'industrial', 'metrology', JI, I + 'jinuosh-vision-g-series.png',
+    'Manual, Semi-Auto and 3-Axis CNC Bridge Vision Measuring Machines (E, M, C & G Series) with up to 0.1 µm scale resolution.', ['dimensional-metrology', 'material-analysis'], '/jinuosh-vision-measuring-machines/', {
+      group: 'E / M / C / G Series',
+      description: 'Jinuosh Vision Measuring Machines span manual benchtop instruments (E Series), Z-axis CNC autofocus systems (M Series), full 3-axis CNC automated & large bridge platforms (C Series) and 0.1 µm flagship high-precision metrology columns and bridges (G Series).\n\nBuilt on precision granite bases and columns with 0.5 µm to 0.1 µm linear scales, GigE industrial color cameras and 0.7–4.5× detented or motorized zoom optics, they deliver fast 2D/3D coordinate measurement, automatic edge detection and SPC reporting for electronics, precision machining, stamping and medical components.',
+      features: [
+        'E Series (Manual E200–E500): 200×100×200 to 500×400×200 mm range, 0.5 µm scale, 1/2" GigE 1.3 MP camera, manual 0.7–4.5× zoom (40×–250×) & double laser pointer',
+        'M Series (Semi-Auto M2010H–M5040H): Z-axis closed-loop AC servo autofocus + motorized 0.7–4.5× zoom and 0.5 µm scale with JINUOSH M-VM SYSTEM',
+        'C Series (Auto & Bridge C300–C500 / C650–C2600): Full 3-axis CNC closed-loop servo control from 300×200×200 up to 1600×2600×200 mm with 3-ring 8-area programmable LED',
+        'G Series (High-Precision Column & Bridge G300–G500 / G650–G2600): 0.1 µm linear scale, 1.0 µm repeatability, (1.5 + L/200) µm XY accuracy, 1/1.7" GigE 2 MP camera & 7-ring 8-region LED',
+        'Granite base and column construction with automatic edge grab, multi-point contour measurement and 2D/3D JINUOSH VM software',
+      ],
+      applications: [
+        'Precision CNC machined components, gears, connectors and stamped leadframes',
+        'PCB, semiconductor packaging, wafer frames and display glass dimensional QC',
+        'Mobile phone housing, large automotive panels and mold cavity CMM/VMM verification (Bridge C/G650–G2600)',
+        'Medical device, aerospace fastener and watchmaking laboratory inspection',
+      ],
+      specs: [
+        lt([
+          ['Series models', 'E200, E300, E400, E500', 'M2010H, M3020H, M4030H, M5040H', 'C300–C500 & Bridge C650–C2600', 'G300–G500 & Bridge G650–G2600'],
+          ['Automation & drive', 'Manual X/Y/Z axis handwheel operation', 'Manual X/Y + Z-axis CNC AC servo autofocus', 'Full 3-axis CNC closed-loop AC servo control', 'Full 3-axis CNC closed-loop AC servo control'],
+          ['Measuring range (XYZ)', '200×100×200 to 500×400×200 mm', '200×100×200 to 500×400×200 mm', '300×200×200 up to 1600×2600×200 mm', '300×200×200 up to 1600×2600×200 mm'],
+          ['XY measuring accuracy', '(2.5 + L/200) µm', '(3.0 + L/200) µm', '(2.0 + L/200) µm (C300) / (2.3 + L/200) µm (C400–C500)', '(1.5 + L/200) µm (G300) / (1.7 + L/200) µm (G400–G500); Vector (2.0 + L/200) µm'],
+          ['Z accuracy & repeatability', 'Z: (3.0 + L/50) µm', 'Z: (5.0 + L/50) µm', 'Z closed-loop autofocus CNC', 'Repeatability: 1.0 µm'],
+          ['Linear scale resolution', '0.5 µm', '0.5 µm', '0.5 µm', '0.1 µm'],
+        ], ['E Series (Manual)', 'M Series (Semi-Auto)', 'C Series (Auto / Bridge)', 'G Series (High-Precision)'], 'Series specifications & accuracy'),
+        lt([
+          ['Camera sensor', '1/2" GigE 1.3 MP color (E/C Series); 1/2" CMOS color (M Series); 1/1.7" GigE 2 MP color (G Series)'],
+          ['Zoom optics & working distance', '0.7–4.5× manual/motorized zoom lens (40×–250× magnification); 90 mm WD (82 mm on G Series)'],
+          ['Illumination systems', 'Double laser pointer (E Series); 3-ring 8-area programmable white LED + TL (C Series); 7-ring 8-region white LED + green TL + coaxial (G Series)'],
+          ['Structure & software', 'Granite base & column; JINUOSH M-VM SYSTEM (E/M) and 3D JINUOSH A-VM SYSTEM with automatic edge grab (C/G)'],
+        ], undefined, 'Optics, illumination & software'),
+      ],
+      sourceUrl: 'https://www.jinuosh.com/en/Image-measuring-instrument',
     }),
 
   // ——— Life Science · Microscopes ———

@@ -30,7 +30,7 @@ export default function About() {
 
       <section className="border-t border-line bg-stage"><div className="wrap sec">
         <p className="eyebrow">Our partners</p><h2 className="h2 mt-4 max-w-[24ch]">Authorized business partner with leading global manufacturers.</h2>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {brandList.map(b => (
             <Link key={b.slug} to={`/brands/${b.slug}`} className="card card-hover p-6" data-reveal>
               <p className="eyebrow">{b.origin}</p><h3 className="mt-2 font-semibold">{b.name}</h3><p className="mt-3 text-sm text-muted">{b.focus}</p></Link>))}

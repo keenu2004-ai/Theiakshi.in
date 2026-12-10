@@ -8,7 +8,7 @@ export default function Company() {
       <section className="border-t border-line bg-white"><div className="wrap sec">
         <p className="eyebrow">Brands</p>
         <h2 className="h2 mt-4 max-w-[24ch]">Authorized business partner with leading global manufacturers.</h2>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map(b => (
             <article key={b.name} className="card card-hover p-6" data-reveal>
               <div className="grid h-16 place-items-center rounded-xl bg-stage p-2"><img src={b.logo} alt={`${b.name} logo`} loading="lazy" className="max-h-full max-w-full object-contain" /></div>

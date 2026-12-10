@@ -65,7 +65,7 @@ export default function ProductPage() {
               </ul>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={quoteLink(p.name)} className="btn" rel="noopener"><MessageCircle size={17} /> Request Institutional Quote</a>
+              <a href={quoteLink(p.name)} className="btn" rel="noopener"><MessageCircle size={17} /> Request Quote</a>
               <Link to={`/contact?type=product&product=${encodeURIComponent(productPath(p).slice(10))}`} className="btn btn-sec">Enquiry form</Link>
               <a href={company.tel} className="btn btn-sec"><Phone size={17} /> {company.phone}</a>
               {p.datasheet && <a href={p.datasheet} className="btn btn-sec" rel="noopener"><Download size={17} /> Datasheet (PDF)</a>}

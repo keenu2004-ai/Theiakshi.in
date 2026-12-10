@@ -10,7 +10,7 @@ import { brandBySlug, brandList } from '../lib/catalogue'
 export function BrandsIndex() {
   return (
     <section className="wrap sec">
-      <Seo title="Brands" description="THEIAKSHI INDIA Pvt. Ltd. is an authorized business partner with leading global manufacturers including Leica Microsystems, Yateks, Magnafield, Nippon and ASONE." path="/brands" />
+      <Seo title="Brands" description="THEIAKSHI INDIA Pvt. Ltd. is an authorized business partner with leading global manufacturers including Leica Microsystems, Yateks, Jinuosh, Magnafield, Nippon and ASONE." path="/brands" />
       <p className="eyebrow">Brands</p><h1 className="mt-4 max-w-[22ch] text-4xl font-semibold leading-[1.05] lg:text-6xl">Authorized business partner with leading global manufacturers.</h1>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {brandList.map(b => (

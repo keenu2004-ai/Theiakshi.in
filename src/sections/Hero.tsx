@@ -44,7 +44,7 @@ export default function Hero() {
               <span className="text-muted">Precision instruments for every lab and line.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base text-muted sm:text-lg">
-              Authorized business partner for Leica Microsystems, Yateks, Magnafield, Nippon NK System, and ASONE Japan.
+              Authorized business partner for Leica Microsystems, Yateks, Jinuosh, Magnafield, Nippon NK System, and ASONE Japan.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link to="/products" className="btn">Explore products <ArrowRight size={16} /></Link>
