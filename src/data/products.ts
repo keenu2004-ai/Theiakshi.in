@@ -298,7 +298,7 @@ export const products: Product[] = [
       sourceUrl: 'https://yateks.com/product/yateks-m-adv-series-industrial-videoscope/',
     }),
 
-  mk('3d-measurement-borescope', 'Yateks Realta 3D Measurement Borescope', 'industrial', 'videoscopes', YA, I + 'realta-3d-borescope.png',
+  mk('3d-measurement-borescope', 'Realta 3D Measurement Borescope', 'industrial', 'videoscopes', YA, I + 'realta-3d-borescope.png',
     'Yateks Realta 3D Measurement Borescope with 3–4 s on-device 3D point-cloud modeling, AI defect detection and ≤ 0.05 mm accuracy.', ['internal-inspection'], '/3d-measurement-borescope/', {
       group: 'Realta 3D measurement',
       description: 'The Yateks Realta 3D Measurement Borescope brings quantitative 3D optical metrology and AI-assisted defect analysis directly into remote visual inspection—measuring cracks, corrosion pits, dents, missing edge material and rotor clearances without equipment tear-down.\n\nEquipped with a 7-inch IPS eye-care HD touchscreen (1920 × 1080), dual high-sensitivity industrial cameras, 360° electric joystick articulation and modular interchangeable probes, it generates a calibrated 3D point cloud in 3–4 seconds on device with automated PDF inspection reporting.',
@@ -342,7 +342,7 @@ export const products: Product[] = [
       sourceUrl: 'https://yateks.com/product/yateks-realta-3d-measurement-borescope/',
     }),
 
-  mk('realta-industrial-borescope', 'Yateks Realta Industrial Borescope', 'industrial', 'videoscopes', YA, I + 'realta-industrial-borescope.png',
+  mk('realta-industrial-borescope', 'Realta Industrial Borescope', 'industrial', 'videoscopes', YA, I + 'realta-industrial-borescope.png',
     'Modular 7" Full HD industrial videoscope supporting 0.85–8.4 mm probes up to 20 m with White, UV and Dual illumination.', ['internal-inspection'], '/realta-industrial-borescope/', {
       group: 'Realta HD',
       description: 'The Yateks Realta Industrial Borescope pairs a 7-inch Full HD IPS touchscreen platform with an interchangeable modular probe architecture spanning ultra-slim 0.85 mm tubes up to 8.4 mm long-reach assemblies (1–20 m).\n\nSupporting up to 2 MP HD cameras in Forward (FN, FM, FF), Side (SN) and Dual (DM) viewing configurations alongside White, UV and Dual (W+UV) illumination, it delivers clear defect detection with 1–100× digital zoom, dynamic negative film, wireless connectivity and hot-swappable battery endurance.',
@@ -608,7 +608,7 @@ export const products: Product[] = [
     }),
 
   // ——— Industrial · 3D Scanners & Vision Systems ———
-  mk('jinuosh-vertex-3d-scanners', 'Jinuosh Vertex 3D & Vertex Tracker 3D Laser Scanners', 'industrial', 'metrology', JI, I + 'jinuosh-vertex-3d.png',
+  mk('jinuosh-vertex-3d-scanners', 'Vertex 3D & Vertex Tracker 3D Laser Scanners', 'industrial', 'metrology', JI, I + 'jinuosh-vertex-3d.png',
     'Carbon-fiber handheld blue-laser 3D scanners & optical tracking system (Vertex3D, Vertex3D Pro, Vertex Tracker) up to 0.020 mm accuracy.', ['dimensional-metrology', 'material-analysis'], '/jinuosh-vertex-3d-scanners/', {
       group: 'Vertex3D / Pro / Tracker',
       description: 'The Jinuosh Vertex series (Vertex3D, Vertex3D Pro and the marker-free optical Vertex Tracker) delivers metrology-grade blue-laser 3D scanning for reverse engineering, GD&T dimensional inspection and large-part aerospace/automotive verification.\n\nHoused in an aerospace-grade carbon-fiber chassis with built-in facial recognition security and multi-user preset recall, Vertex3D Pro captures at up to 5,400,000 measurements/s across 58 laser lines while Vertex Tracker achieves 7,100,000 measurements/s without adhesive targets using optional wireless operation and dual hot-swappable batteries.',
@@ -648,7 +648,7 @@ export const products: Product[] = [
       sourceUrl: 'https://www.jinuosh.com/en/3DScanners',
     }),
 
-  mk('jinuosh-vision-measuring-machines', 'Jinuosh Vision Measuring Machines — E, M, C & G Series', 'industrial', 'metrology', JI, I + 'jinuosh-vision-g-series.png',
+  mk('jinuosh-vision-measuring-machines', 'Vision Measuring Machines — E, M, C & G Series', 'industrial', 'metrology', JI, I + 'jinuosh-vision-g-series.png',
     'Manual, Semi-Auto and 3-Axis CNC Bridge Vision Measuring Machines (E, M, C & G Series) with up to 0.1 µm scale resolution.', ['dimensional-metrology', 'material-analysis'], '/jinuosh-vision-measuring-machines/', {
       group: 'E / M / C / G Series',
       description: 'Jinuosh Vision Measuring Machines span manual benchtop instruments (E Series), Z-axis CNC autofocus systems (M Series), full 3-axis CNC automated & large bridge platforms (C Series) and 0.1 µm flagship high-precision metrology columns and bridges (G Series).\n\nBuilt on precision granite bases and columns with 0.5 µm to 0.1 µm linear scales, GigE industrial color cameras and 0.7–4.5× detented or motorized zoom optics, they deliver fast 2D/3D coordinate measurement, automatic edge detection and SPC reporting for electronics, precision machining, stamping and medical components.',

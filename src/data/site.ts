@@ -26,7 +26,7 @@ export function getConfiguratorUrl(params?: { model?: string; department?: strin
 export const company = {
   name: 'THEIAKSHI INDIA Pvt. Ltd.', phone: '09990333838', tel: 'tel:09990333838', phone2: '09873342423', tel2: 'tel:09873342423',
   whatsapp: 'https://wa.me/919990333838',
-  address: '1st Floor, WZ-911, Naraina Village, Opposite Pillar No. 9A, Ring Road, New Delhi-110028',
+  address: '2nd Floor, WZ-911, Naraina Village, Opposite Pillar No. 9A, Ring Road, New Delhi-110028',
   correspondence: '1st Floor, WZ-146, Naraina Village, New Delhi-110028',
   hours: 'Mon–Sat: 9:00 AM – 6:00 PM', map: 'https://maps.app.goo.gl/YYxA9953ndapwtkRA',
   offices: ['Chennai', 'Pune', 'Delhi'],
